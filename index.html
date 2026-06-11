@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BYD Brasil · Build Your Dreams</title>
+<meta name="description" content="BYD Brasil — energia limpa e mobilidade elétrica. Da maior fábrica de veículos elétricos da América Latina, em Camaçari (BA)." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   BYD BRASIL — Liquid Glass UI
+   Paleta neutra/futurista + vidro translúcido + borda iridescente
+   ============================================================ */
+
+:root{
+  --void:#08090B;
+  --ink:#0E1014;
+  --panel:rgba(255,255,255,0.045);
+  --panel-2:rgba(255,255,255,0.07);
+  --edge:rgba(255,255,255,0.14);
+  --edge-soft:rgba(255,255,255,0.08);
+  --text:#F2F4F7;
+  --muted:#9AA2AE;
+  --muted-2:#6B727E;
+  --accent:#7FE3EC;       /* ciano gelo */
+  --accent-2:#A9B8FF;     /* periwinkle */
+  --accent-glow:rgba(127,227,236,0.55);
+  --radius:20px;
+  --radius-lg:28px;
+  --maxw:1200px;
+  --nav-h:74px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--void);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  font-weight:450;
+  letter-spacing:-0.003em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Fundo ambiente: auroras suaves que derivam lentamente */
+.bg-field{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #11141a 0%, var(--void) 55%);
+}
+.aurora{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.5;
+  will-change:transform;
+}
+.aurora.a1{
+  width:60vw;height:60vw;
+  top:-18vw;left:-10vw;
+  background:radial-gradient(circle,rgba(127,227,236,.20),transparent 65%);
+  animation:drift1 26s var(--ease) infinite alternate;
+}
+.aurora.a2{
+  width:55vw;height:55vw;
+  top:30vh;right:-18vw;
+  background:radial-gradient(circle,rgba(169,184,255,.16),transparent 65%);
+  animation:drift2 32s var(--ease) infinite alternate;
+}
+.aurora.a3{
+  width:45vw;height:45vw;
+  bottom:-15vw;left:25vw;
+  background:radial-gradient(circle,rgba(127,227,236,.10),transparent 70%);
+  animation:drift3 38s var(--ease) infinite alternate;
+}
+@keyframes drift1{to{transform:translate(8vw,6vh) scale(1.1)}}
+@keyframes drift2{to{transform:translate(-7vw,4vh) scale(1.08)}}
+@keyframes drift3{to{transform:translate(5vw,-5vh) scale(1.12)}}
+
+/* Textura técnica fina por cima do fundo */
+.bg-grid{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(120% 100% at 50% 0%,#000 0%,transparent 75%);
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 0%,#000 0%,transparent 75%);
+}
+
+/* ---------- Utilitários de vidro ---------- */
+.glass{
+  background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--edge);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.10) inset,
+    0 24px 60px -28px rgba(0,0,0,.85);
+}
+/* Borda iridescente (assinatura "vidro líquido") */
+.iridescent{position:relative}
+.iridescent::after{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(135deg,rgba(169,184,255,.55),rgba(127,227,236,.35) 45%,rgba(255,255,255,.06) 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+  pointer-events:none;
+  opacity:.7;
+}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.section{padding:120px 0;position:relative}
+
+/* Cabeçalho de seção */
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"";
+  width:24px;height:1px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+}
+.s-title{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  font-size:clamp(28px,4.4vw,46px);
+  line-height:1.08;
+  letter-spacing:-0.02em;
+}
+.s-lead{
+  color:var(--muted);
+  font-size:clamp(15px,1.6vw,18px);
+  max-width:62ch;
+  margin-top:18px;
+}
+
+/* ---------- Navbar ---------- */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:var(--nav-h);
+  z-index:100;
+  display:flex;
+  align-items:center;
+  transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(10,11,13,.55);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid var(--edge-soft);
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand .mark{
+  width:34px;height:34px;border-radius:9px;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(127,227,236,.22),rgba(169,184,255,.10));
+  border:1px solid var(--edge);
+}
+.brand .mark span{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;font-size:15px;
+  background:linear-gradient(135deg,#fff,var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand .word{display:flex;flex-direction:column;line-height:1}
+.brand .word b{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;font-size:19px;letter-spacing:.04em;
+}
+.brand .word small{
+  font-family:"JetBrains Mono",monospace;
+  font-size:8.5px;letter-spacing:.32em;color:var(--muted-2);margin-top:3px;
+}
+
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;font-weight:500;
+  padding:9px 14px;border-radius:10px;
+  transition:color .25s,background .25s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--panel)}
+
+.nav-cta{display:flex;align-items:center;gap:14px}
+.btn{
+  font-family:"Inter",sans-serif;
+  font-weight:600;font-size:14px;
+  padding:11px 20px;border-radius:12px;
+  text-decoration:none;cursor:pointer;border:none;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:transform .25s var(--ease),box-shadow .3s,background .3s,border-color .3s;
+  white-space:nowrap;
+}
+.btn-primary{
+  color:#04161a;
+  background:linear-gradient(135deg,#cfeff3,var(--accent));
+  box-shadow:0 10px 30px -10px var(--accent-glow);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -12px var(--accent-glow)}
+.btn-ghost{
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--edge);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);background:var(--panel-2)}
+.btn svg{width:16px;height:16px}
+
+.menu-toggle{
+  display:none;
+  width:42px;height:42px;border-radius:11px;
+  background:var(--panel);border:1px solid var(--edge);
+  cursor:pointer;
+  flex-direction:column;gap:5px;align-items:center;justify-content:center;
+}
+.menu-toggle span{width:18px;height:1.6px;background:var(--text);border-radius:2px;transition:.3s var(--ease)}
+.menu-toggle.open span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:var(--nav-h);
+  position:relative;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;align-items:center;width:100%;
+}
+.hero-tag{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--accent);
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 16px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--edge);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.hero h1{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:600;
+  font-size:clamp(40px,6.4vw,76px);
+  line-height:1.02;
+  letter-spacing:-0.03em;
+  margin:26px 0 22px;
+}
+.hero h1 .grad{
+  background:linear-gradient(120deg,#fff 20%,var(--accent) 60%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  color:var(--muted);
+  font-size:clamp(16px,1.8vw,19px);
+  max-width:52ch;
+  margin-bottom:34px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-lg{padding:15px 28px;font-size:15px;border-radius:14px}
+
+/* Marca-d'água de barra de status do hero */
+.hero-meta{
+  display:flex;gap:28px;margin-top:46px;flex-wrap:wrap;
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted-2);
+}
+.hero-meta b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--text);font-weight:600;margin-bottom:2px;letter-spacing:-.01em}
+
+/* Núcleo de energia (elemento-assinatura) */
+.core-stage{position:relative;height:440px;display:grid;place-items:center}
+.energy-core{position:relative;width:340px;height:340px;will-change:transform}
+.core-glow{
+  position:absolute;inset:-40px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,rgba(127,227,236,.45),rgba(169,184,255,.18) 45%,transparent 70%);
+  filter:blur(28px);
+  animation:breathe 6s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+.core-ring{
+  position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent,rgba(127,227,236,.7),rgba(169,184,255,.5),transparent 60%);
+  -webkit-mask:radial-gradient(transparent 60%,#000 61%);
+          mask:radial-gradient(transparent 60%,#000 61%);
+  animation:spin 14s linear infinite;
+}
+.core-ring.r2{inset:40px;animation:spin 20s linear infinite reverse;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core-glass{
+  position:absolute;inset:74px;border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 32%,rgba(255,255,255,.5),rgba(255,255,255,.06) 40%,rgba(127,227,236,.05) 70%),
+    linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 1px 1px rgba(255,255,255,.4) inset,0 30px 60px -20px rgba(0,0,0,.6);
+  display:grid;place-items:center;
+}
+.core-glass .leaf{width:56px;height:56px;opacity:.92;filter:drop-shadow(0 0 14px var(--accent-glow))}
+.core-orbit{
+  position:absolute;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 16px var(--accent);
+  top:50%;left:50%;margin:-7px;
+  animation:orbit 9s linear infinite;
+}
+@keyframes orbit{from{transform:rotate(0) translateX(168px) rotate(0)}to{transform:rotate(360deg) translateX(168px) rotate(-360deg)}}
+
+/* ---------- Stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  margin-top:-40px;position:relative;z-index:5;
+}
+.stat{
+  border-radius:var(--radius);
+  padding:30px 26px;
+}
+.stat .n{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;
+  font-size:clamp(30px,3.4vw,42px);
+  letter-spacing:-.02em;
+  background:linear-gradient(135deg,#fff,var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;
+}
+.stat .l{color:var(--muted);font-size:13.5px;margin-top:12px;line-height:1.45}
+.stat .k{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted-2);letter-spacing:.1em}
+
+/* ---------- Quem somos ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-copy p{color:var(--muted);margin-top:18px;font-size:16px}
+.about-copy p strong{color:var(--text);font-weight:600}
+.dreams{display:flex;flex-direction:column;gap:16px}
+.dream{
+  border-radius:var(--radius);
+  padding:24px;
+  display:flex;gap:18px;align-items:flex-start;
+  transition:transform .35s var(--ease),border-color .35s;
+}
+.dream:hover{transform:translateX(6px)}
+.dream .ic{
+  flex:0 0 auto;width:48px;height:48px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(127,227,236,.18),rgba(169,184,255,.08));
+  border:1px solid var(--edge);
+}
+.dream .ic svg{width:24px;height:24px;color:var(--accent)}
+.dream h4{font-family:"Space Grotesk";font-weight:600;font-size:17px;margin-bottom:5px}
+.dream p{color:var(--muted);font-size:14px;margin:0}
+.dream .num{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted-2);
+  margin-left:auto;align-self:flex-start;letter-spacing:.1em;
+}
+
+/* ---------- Galeria de produtos ---------- */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.product{
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s,border-color .4s;
+  cursor:default;
+}
+.product:hover{
+  transform:translateY(-8px);
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(127,227,236,.18);
+}
+/* Visor holográfico do carro.
+   >> Para usar fotos reais: troque o bloco .car-viewport por
+      <img src="suas-imagens/seal.jpg" alt="BYD Seal" class="car-photo"> << */
+.car-viewport{
+  position:relative;height:190px;
+  background:
+    radial-gradient(120% 90% at 50% 120%,rgba(127,227,236,.16),transparent 60%),
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  display:grid;place-items:center;overflow:hidden;
+  border-bottom:1px solid var(--edge-soft);
+}
+.car-viewport::before{ /* linha de varredura */
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(transparent,rgba(127,227,236,.07),transparent);
+  height:60%;transform:translateY(-120%);
+  transition:transform .9s var(--ease);
+}
+.product:hover .car-viewport::before{transform:translateY(220%)}
+.car{width:80%;height:auto;color:var(--accent);filter:drop-shadow(0 8px 22px rgba(127,227,236,.25))}
+.car-photo{width:100%;height:190px;object-fit:cover;display:block}
+.car-floor{
+  position:absolute;bottom:26px;left:12%;right:12%;height:14px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(127,227,236,.35),transparent 70%);
+  filter:blur(6px);
+}
+.product-info{padding:22px 24px 26px}
+.product-info .cat{
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);
+}
+.product-info h3{font-family:"Space Grotesk";font-weight:600;font-size:22px;margin:6px 0 14px;letter-spacing:-.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:12px;color:var(--muted);
+  padding:6px 12px;border-radius:9px;
+  background:var(--panel);border:1px solid var(--edge-soft);
+}
+
+/* ---------- Localização ---------- */
+.loc-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:stretch}
+.loc-card{border-radius:var(--radius-lg);padding:40px}
+.loc-card h3{font-family:"Space Grotesk";font-weight:600;font-size:24px;margin-bottom:8px}
+.loc-card .sub{color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;margin-bottom:26px}
+.loc-row{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--edge-soft)}
+.loc-row:first-of-type{border-top:none}
+.loc-row .ic{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--edge)}
+.loc-row .ic svg{width:19px;height:19px;color:var(--accent)}
+.loc-row .t small{display:block;font-family:"JetBrains Mono";font-size:11px;color:var(--muted-2);letter-spacing:.1em;margin-bottom:3px}
+.loc-row .t b{font-weight:500;font-size:15px}
+.loc-card .btn{margin-top:28px}
+
+/* Mapa estilizado (radar) */
+.map{
+  border-radius:var(--radius-lg);position:relative;overflow:hidden;min-height:420px;
+  background:
+    radial-gradient(80% 80% at 50% 50%,rgba(127,227,236,.10),transparent 70%),
+    linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+}
+.map::before{ /* malha do mapa */
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(127,227,236,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(127,227,236,.10) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent 75%);
+  -webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent 75%);
+}
+.radar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring-pulse{
+  position:absolute;top:50%;left:50%;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--accent);transform:translate(-50%,-50%);
+  animation:radar 3.4s ease-out infinite;
+}
+.ring-pulse.d2{animation-delay:1.1s}
+.ring-pulse.d3{animation-delay:2.2s}
+@keyframes radar{0%{width:30px;height:30px;opacity:.9}100%{width:280px;height:280px;opacity:0}}
+.pin{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);
+  display:flex;flex-direction:column;align-items:center;z-index:3;
+}
+.pin .dot{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px var(--accent);border:3px solid var(--void)}
+.pin .label{
+  margin-top:10px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.14em;
+  padding:6px 12px;border-radius:8px;background:rgba(10,11,13,.7);border:1px solid var(--edge);backdrop-filter:blur(8px);
+}
+.coords{position:absolute;bottom:18px;left:20px;font-family:"JetBrains Mono";font-size:11px;color:var(--muted-2);letter-spacing:.1em}
+
+/* ---------- Contato ---------- */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
+.contact-side .ci{display:flex;gap:16px;margin-top:26px;align-items:flex-start}
+.contact-side .ci .ic{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--edge)}
+.contact-side .ci .ic svg{width:20px;height:20px;color:var(--accent)}
+.contact-side .ci small{display:block;font-family:"JetBrains Mono";font-size:11px;color:var(--muted-2);letter-spacing:.1em;margin-bottom:3px}
+.contact-side .ci b{font-weight:500}
+.contact-side .ci a{color:var(--text);text-decoration:none}
+.contact-side .ci a:hover{color:var(--accent)}
+
+.form{border-radius:var(--radius-lg);padding:38px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.field input,.field select,.field textarea{
+  width:100%;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--edge);
+  border-radius:12px;
+  padding:13px 15px;
+  color:var(--text);
+  font-family:"Inter",sans-serif;font-size:15px;
+  transition:border-color .25s,background .25s,box-shadow .25s;
+}
+.field textarea{resize:vertical;min-height:120px}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);
+  background:rgba(127,227,236,.04);
+  box-shadow:0 0 0 3px rgba(127,227,236,.12);
+}
+.field select{appearance:none;cursor:pointer}
+.form .btn{width:100%;justify-content:center;padding:15px}
+.form-note{
+  margin-top:16px;text-align:center;font-size:13.5px;color:var(--accent);
+  opacity:0;transform:translateY(6px);transition:.4s var(--ease);
+}
+.form-note.show{opacity:1;transform:none}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--edge-soft);padding:70px 0 36px;position:relative}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer-brand p{color:var(--muted);font-size:14px;margin-top:18px;max-width:34ch}
+.footer h5{font-family:"Space Grotesk";font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:18px;color:var(--text)}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer ul a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .25s}
+.footer ul a:hover{color:var(--accent)}
+.footer-bottom{
+  margin-top:54px;padding-top:26px;border-top:1px solid var(--edge-soft);
+  display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted-2);
+}
+.footer-bottom .tag{font-family:"JetBrains Mono";letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}
+.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}
+.reveal[data-d="4"]{transition-delay:.32s}
+.reveal[data-d="5"]{transition-delay:.4s}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:10px}
+  .core-stage{order:-1;height:300px;margin-bottom:10px}
+  .energy-core{width:260px;height:260px}
+  @keyframes orbit{from{transform:rotate(0) translateX(128px) rotate(0)}to{transform:rotate(360deg) translateX(128px) rotate(-360deg)}}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.loc-grid,.contact-grid{grid-template-columns:1fr;gap:34px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:34px}
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .menu-toggle{display:flex}
+}
+@media (max-width:600px){
+  .section{padding:84px 0}
+  .wrap{padding:0 20px}
+  .stats{grid-template-columns:1fr 1fr;gap:12px}
+  .products{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .hero-meta{gap:20px}
+}
+
+/* Menu mobile */
+.mobile-menu{
+  position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;
+  padding:18px 20px 24px;
+  background:rgba(10,11,13,.82);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid var(--edge);
+  transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s var(--ease);
+}
+.mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+.mobile-menu a{display:block;color:var(--text);text-decoration:none;font-size:16px;font-weight:500;padding:14px 8px;border-bottom:1px solid var(--edge-soft)}
+.mobile-menu a:last-of-type{border:none}
+.mobile-menu .btn{margin-top:16px;width:100%;justify-content:center}
+
+/* Acessibilidade: respeitar redução de movimento */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+<!-- Fundo -->
+<div class="bg-field" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- Navbar -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="brand" aria-label="BYD Brasil — início">
+      <span class="mark"><span>BYD</span></span>
+      <span class="word"><b>BYD</b><small>BUILD&nbsp;YOUR&nbsp;DREAMS</small></span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#modelos">Modelos</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contato" class="btn btn-ghost">Fale conosco</a>
+      <a href="#modelos" class="btn btn-primary">
+        Ver modelos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu mobile -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#quem-somos">Quem somos</a>
+  <a href="#modelos">Modelos</a>
+  <a href="#localizacao">Localização</a>
+  <a href="#contato">Contato</a>
+  <a href="#modelos" class="btn btn-primary">Ver modelos</a>
+</div>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-tag reveal"><i class="dot"></i>GREENTECH · BUILD YOUR DREAMS</span>
+          <h1 class="reveal" data-d="1">Energia limpa que move o <span class="grad">futuro do Brasil</span>.</h1>
+          <p class="lead reveal" data-d="2">Da maior fábrica de veículos elétricos da América Latina, em Camaçari (BA), nascem os carros que estão eletrificando o país — unindo tecnologia, performance e sustentabilidade.</p>
+          <div class="hero-actions reveal" data-d="3">
+            <a href="#modelos" class="btn btn-primary btn-lg">
+              Conheça os modelos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#quem-somos" class="btn btn-ghost btn-lg">Sobre a BYD</a>
+          </div>
+          <div class="hero-meta reveal" data-d="4">
+            <div><b>2ª maior</b>montadora do Brasil</div>
+            <div><b>100%</b>foco em energia limpa</div>
+            <div><b>+40</b>países com tecnologia BYD</div>
+          </div>
+        </div>
+
+        <!-- Elemento-assinatura: núcleo de energia -->
+        <div class="core-stage reveal" data-d="2" aria-hidden="true">
+          <div class="energy-core" id="core">
+            <div class="core-glow"></div>
+            <div class="core-ring"></div>
+            <div class="core-ring r2"></div>
+            <div class="core-glass">
+              <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="1.6">
+                <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7FE3EC"/></linearGradient></defs>
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="core-orbit"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap" aria-label="Números da operação no Brasil">
+    <div class="stats">
+      <div class="stat glass iridescent reveal"><div class="k">// INVESTIMENTO</div><div class="n">R$ 5,5 bi</div><div class="l">No complexo industrial da Bahia</div></div>
+      <div class="stat glass iridescent reveal" data-d="1"><div class="k">// ÁREA</div><div class="n">4,6 mi m²</div><div class="l">De parque industrial em Camaçari</div></div>
+      <div class="stat glass iridescent reveal" data-d="2"><div class="k">// CAPACIDADE</div><div class="n">150 mil</div><div class="l">Veículos por ano na 1ª fase</div></div>
+      <div class="stat glass iridescent reveal" data-d="3"><div class="k">// MERCADO</div><div class="n">+113 mil</div><div class="l">Veículos vendidos no Brasil em 2025</div></div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS -->
+  <section class="section" id="quem-somos">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy">
+          <span class="eyebrow reveal">Quem somos</span>
+          <h2 class="s-title reveal" data-d="1">Uma greentech que constrói sonhos movidos a energia limpa.</h2>
+          <p class="reveal" data-d="2">A <strong>BYD — Build Your Dreams</strong> é líder global em mobilidade sustentável e tecnologia de baterias. No Brasil, construímos em Camaçari (BA) a <strong>maior fábrica de veículos elétricos da América Latina</strong> e a maior unidade da BYD fora da Ásia, instalada no antigo parque automotivo da região.</p>
+          <p class="reveal" data-d="3">São <strong>R$ 5,5 bilhões</strong> investidos em um complexo de 4,6 milhões de m², gerando milhares de empregos e nacionalizando a produção de modelos como Dolphin Mini, King e Song Pro. Mais do que vender carros, nossa missão é liderar a eletrificação da mobilidade brasileira.</p>
+        </div>
+        <div class="dreams">
+          <div class="dream glass reveal" data-d="1">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-linecap="round"/></svg></div>
+            <div><h4>Gerar energia limpa</h4><p>Geração solar e fotovoltaica para abastecer um futuro renovável.</p></div>
+            <span class="num">01</span>
+          </div>
+          <div class="dream glass reveal" data-d="2">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 13h6" stroke-linecap="round"/></svg></div>
+            <div><h4>Armazenar energia</h4><p>Baterias de alta densidade — o coração da nossa tecnologia.</p></div>
+            <span class="num">02</span>
+          </div>
+          <div class="dream glass reveal" data-d="3">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14l-1.5-5.5A3 3 0 0 0 14.6 9H9.4a3 3 0 0 0-2.9 2.5L5 17Z"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/><path d="M13 5l-2 4h3l-2 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><h4>Utilizar energia</h4><p>Mobilidade elétrica acessível, segura e de alta performance.</p></div>
+            <span class="num">03</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELOS / GALERIA -->
+  <section class="section" id="modelos">
+    <div class="wrap">
+      <span class="eyebrow reveal">Nossa linha</span>
+      <h2 class="s-title reveal" data-d="1">Modelos que estão eletrificando as ruas.</h2>
+      <p class="s-lead reveal" data-d="2">Do urbano compacto ao SUV híbrido plug-in. Conheça alguns dos veículos da BYD disponíveis no Brasil.</p>
+
+      <!-- Sprite de silhuetas (holográficas). Troque por <img class="car-photo"> para usar fotos reais. -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="car-hatch" viewBox="0 0 220 100">
+          <path d="M14 72 L16 56 L40 50 L58 48 L76 30 L138 30 L156 34 L162 56 L168 72 Z" fill="rgba(127,227,236,.10)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M80 33 L132 33 L150 41 L78 45 Z" fill="rgba(127,227,236,.14)" stroke="currentColor" stroke-width="1.1"/>
+          <line x1="108" y1="33" x2="106" y2="44" stroke="currentColor" stroke-width="1"/>
+          <circle cx="56" cy="73" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="56" cy="73" r="5" fill="currentColor" opacity=".5"/>
+          <circle cx="148" cy="73" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="148" cy="73" r="5" fill="currentColor" opacity=".5"/>
+        </symbol>
+        <symbol id="car-sedan" viewBox="0 0 240 100">
+          <path d="M14 72 L16 58 L40 52 L60 50 L78 30 L150 30 L172 50 L210 52 L226 58 L228 72 Z" fill="rgba(127,227,236,.10)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M82 33 L148 33 L166 48 L78 48 Z" fill="rgba(127,227,236,.14)" stroke="currentColor" stroke-width="1.1"/>
+          <line x1="116" y1="33" x2="116" y2="48" stroke="currentColor" stroke-width="1"/>
+          <circle cx="62" cy="73" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="62" cy="73" r="5" fill="currentColor" opacity=".5"/>
+          <circle cx="178" cy="73" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="178" cy="73" r="5" fill="currentColor" opacity=".5"/>
+        </symbol>
+        <symbol id="car-suv" viewBox="0 0 240 100">
+          <path d="M12 72 L14 52 L36 46 L54 44 L68 26 L164 26 L180 44 L214 46 L226 52 L228 72 Z" fill="rgba(127,227,236,.10)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M72 30 L158 30 L172 43 L74 43 Z" fill="rgba(127,227,236,.14)" stroke="currentColor" stroke-width="1.1"/>
+          <line x1="115" y1="30" x2="115" y2="43" stroke="currentColor" stroke-width="1"/>
+          <circle cx="60" cy="73" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="60" cy="73" r="6" fill="currentColor" opacity=".5"/>
+          <circle cx="180" cy="73" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="180" cy="73" r="6" fill="currentColor" opacity=".5"/>
+        </symbol>
+      </svg>
+
+      <div class="products">
+        <article class="product glass reveal" data-d="1">
+          <div class="car-viewport"><svg class="car"><use href="#car-hatch"/></svg><div class="car-floor"></div></div>
+          <div class="product-info">
+            <div class="cat">100% Elétrico · Urbano</div><h3>Dolphin Mini</h3>
+            <div class="chips"><span class="chip">Compacto</span><span class="chip">Carga rápida</span><span class="chip">Produzido no Brasil</span></div>
+          </div>
+        </article>
+        <article class="product glass reveal" data-d="2">
+          <div class="car-viewport"><svg class="car"><use href="#car-hatch"/></svg><div class="car-floor"></div></div>
+          <div class="product-info">
+            <div class="cat">100% Elétrico · Hatch</div><h3>Dolphin</h3>
+            <div class="chips"><span class="chip">Autonomia estendida</span><span class="chip">Conectado</span></div>
+          </div>
+        </article>
+        <article class="product glass reveal" data-d="3">
+          <div class="car-viewport"><svg class="car"><use href="#car-sedan"/></svg><div class="car-floor"></div></div>
+          <div class="product-info">
+            <div class="cat">100% Elétrico · Sedan esportivo</div><h3>Seal</h3>
+            <div class="chips"><span class="chip">Tração elétrica</span><span class="chip">0–100 em ~3,8s</span><span class="chip">Blade Battery</span></div>
+          </div>
+        </article>
+        <article class="product glass reveal" data-d="1">
+          <div class="car-viewport"><svg class="car"><use href="#car-sedan"/></svg><div class="car-floor"></div></div>
+          <div class="product-info">
+            <div class="cat">Híbrido Plug-in DM-i</div><h3>King</h3>
+            <div class="chips"><span class="chip">Baixo consumo</span><span class="chip">Longo alcance</span><span class="chip">Produzido no Brasil</span></div>
+          </div>
+        </article>
+        <article class="product glass reveal" data-d="2">
+          <div class="car-viewport"><svg class="car"><use href="#car-suv"/></svg><div class="car-floor"></div></div>
+          <div class="product-info">
+            <div class="cat">Híbrido Plug-in · SUV</div><h3>Song Pro</h3>
+            <div class="chips"><span class="chip">7 ocupantes*</span><span class="chip">Híbrido flex</span><span class="chip">Produzido no Brasil</span></div>
+          </div>
+        </article>
+        <article class="product glass reveal" data-d="3">
+          <div class="car-viewport"><svg class="car"><use href="#car-suv"/></svg><div class="car-floor"></div></div>
+          <div class="product-info">
+            <div class="cat">100% Elétrico · SUV compacto</div><h3>Yuan Plus</h3>
+            <div class="chips"><span class="chip">Espaço amplo</span><span class="chip">Blade Battery</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="section" id="localizacao">
+    <div class="wrap">
+      <span class="eyebrow reveal">Onde estamos</span>
+      <h2 class="s-title reveal" data-d="1" style="margin-bottom:46px">Complexo Industrial BYD — Camaçari.</h2>
+      <div class="loc-grid">
+        <div class="loc-card glass iridescent reveal" data-d="1">
+          <h3>BYD Auto do Brasil</h3>
+          <div class="sub">PARQUE INDUSTRIAL · BAHIA</div>
+          <div class="loc-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div class="t"><small>ENDEREÇO</small><b>Avenida BYD, s/n — Camaçari, Bahia, Brasil</b></div>
+          </div>
+          <div class="loc-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16" stroke-linecap="round"/></svg></div>
+            <div class="t"><small>OPERAÇÃO</small><b>Maior fábrica de EV da América Latina</b></div>
+          </div>
+          <div class="loc-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></div>
+            <div class="t"><small>HORÁRIO</small><b>Seg–Sex · operação em dois turnos</b></div>
+          </div>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Cama%C3%A7ari+Bahia+BYD" target="_blank" rel="noopener">
+            Abrir no Google Maps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="map glass iridescent reveal" data-d="2" role="img" aria-label="Mapa estilizado indicando Camaçari, Bahia">
+          <div class="radar">
+            <span class="ring-pulse"></span><span class="ring-pulse d2"></span><span class="ring-pulse d3"></span>
+          </div>
+          <div class="pin"><span class="dot"></span><span class="label">CAMAÇARI · BA</span></div>
+          <div class="coords">LAT −12.6996 · LON −38.3263 // BR</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section" id="contato">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-side">
+          <span class="eyebrow reveal">Contato</span>
+          <h2 class="s-title reveal" data-d="1">Vamos construir o futuro juntos.</h2>
+          <p class="s-lead reveal" data-d="2" style="margin-bottom:8px">Dúvidas, parcerias ou imprensa — fale com a BYD Brasil.</p>
+          <div class="ci reveal" data-d="2">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><small>E-MAIL</small><b><a href="mailto:contato@byd.com.br">contato@byd.com.br</a></b></div>
+          </div>
+          <div class="ci reveal" data-d="3">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke-linejoin="round"/></svg></div>
+            <div><small>TELEFONE</small><b>0800 000 0000</b></div>
+          </div>
+          <div class="ci reveal" data-d="3">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><small>FÁBRICA</small><b>Camaçari · Bahia · Brasil</b></div>
+          </div>
+        </div>
+
+        <!-- Formulário estático. Para envio real, integre a um serviço (ex.: Formspree) ou backend. -->
+        <form class="form glass iridescent reveal" data-d="2" id="contactForm" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" placeholder="Seu nome" required /></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="voce@email.com" required /></div>
+          </div>
+          <div class="field">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option>Quero conhecer um modelo</option>
+              <option>Parcerias e fornecedores</option>
+              <option>Trabalhe conosco</option>
+              <option>Imprensa</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field"><label for="msg">Mensagem</label><textarea id="msg" name="msg" placeholder="Escreva sua mensagem..." required></textarea></div>
+          <button class="btn btn-primary" type="submit">
+            Enviar mensagem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4 20-7Z" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-note" id="formNote">Mensagem enviada — em breve nossa equipe retornará. ✓</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#topo" class="brand" aria-label="BYD Brasil">
+          <span class="mark"><span>BYD</span></span>
+          <span class="word"><b>BYD</b><small>BUILD&nbsp;YOUR&nbsp;DREAMS</small></span>
+        </a>
+        <p>Tecnologia de mobilidade sustentável. Construindo sonhos movidos a energia limpa, do Brasil para o mundo.</p>
+      </div>
+      <div><h5>Empresa</h5><ul><li><a href="#quem-somos">Quem somos</a></li><li><a href="#localizacao">Camaçari</a></li><li><a href="#contato">Trabalhe conosco</a></li></ul></div>
+      <div><h5>Modelos</h5><ul><li><a href="#modelos">Dolphin Mini</a></li><li><a href="#modelos">Seal</a></li><li><a href="#modelos">Song Pro</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a href="mailto:contato@byd.com.br">contato@byd.com.br</a></li><li><a href="#contato">Imprensa</a></li><li><a href="#contato">Parcerias</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BYD Auto do Brasil. Todos os direitos reservados.</span>
+      <span class="tag">Build Your Dreams</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Navbar: intensifica vidro ao rolar */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* Menu mobile */
+  var toggle = document.getElementById('menuToggle');
+  var menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open'); toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Reveal on scroll */
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* Parallax suave no núcleo de energia (desktop, respeita reduce-motion) */
+  var core = document.getElementById('core');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(core && !reduce && window.matchMedia('(pointer:fine)').matches){
+    window.addEventListener('mousemove', function(ev){
+      var x = (ev.clientX / window.innerWidth - 0.5);
+      var y = (ev.clientY / window.innerHeight - 0.5);
+      core.style.transform = 'translate(' + (x*22) + 'px,' + (y*22) + 'px)';
+    }, {passive:true});
+  }
+
+  /* Formulário (estático): feedback de confirmação */
+  var form = document.getElementById('contactForm');
+  var note = document.getElementById('formNote');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    note.classList.add('show');
+    form.reset();
+    setTimeout(function(){ note.classList.remove('show'); }, 5000);
+  });
+
+  /* Link ativo na navbar conforme a seção visível */
+  var sections = document.querySelectorAll('main section[id]');
+  var links = document.querySelectorAll('#navLinks a');
+  if('IntersectionObserver' in window && links.length){
+    var sObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, {threshold:0.5});
+    sections.forEach(function(s){ sObs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
